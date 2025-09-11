@@ -3,6 +3,7 @@ import foto2 from '../assets/primavera.jpg'
 import foto3 from '../assets/verano.jpg'
 import foto4 from '../assets/otono.jpg'
 import Rate from './rate'
+import Modal from './modal'
 import { useState } from "react";
 
 function Galeria() {
@@ -31,6 +32,9 @@ function Galeria() {
             <div className = "BUTTON">
                 <button className="boton"> PROMEDIO </button>
             </div>
+            <Modal modal = {modal} setModal = {setModal}>
+
+            </Modal>
         </>
     )
 }
