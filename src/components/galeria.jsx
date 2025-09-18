@@ -7,36 +7,50 @@ import Modal from './modal'
 import { useState } from "react";
 
 function Galeria() {
-
     const [imagenes, setImagenes] = useState([ //
         { id: 1, src: foto1, rate: 0 },
         { id: 2, src: foto2, rate: 0 },
         { id: 3, src: foto3, rate: 0 },
         { id: 4, src: foto4, rate: 0 },
     ]);
+    
+    const [modal, setModal] = useState(false); // Agregamos el estado modal
+    const [promedio, setPromedio] = useState(null); // Estado para almacenar el promedio
 
     const ordenaImagenes = (index, rate) => {
-        const imagenesOrdenadas = [...imagenes] // aca combino con imagenes una nueva funcion
-        imagenesOrdenadas[index].rate = rate //en el index cambio el rate
-        imagenesOrdenadas.sort((a, b) => b.rate - a.rate) //esto te lo ordena por comparacion
-        setImagenes(imagenesOrdenadas) //actualizo mi setImagenes
+        const imagenesOrdenadas = [...imagenes];
+        imagenesOrdenadas[index].rate = rate;
+        imagenesOrdenadas.sort((a, b) => b.rate - a.rate);
+        setImagenes(imagenesOrdenadas);
+    }
+
+    // Función para calcular el promedio de las calificaciones
+    const calcularPromedio = () => {
+        const total = imagenes.reduce((acc, img) => acc + img.rate, 0);
+        const promedioCalculado = total / imagenes.length;
+        setPromedio(promedioCalculado); // Redondeamos el promedio a 2 decimales
+        setModal(true);
     }
 
     return (
         <>
-
             <div className="galeria">
-                {imagenes.map((img, i) => <div className="scoreCard" key={img.id}> <img src={img.src} alt="imagen" className="fotos" /> <Rate avisaCambio={ordenaImagenes} index={i} /> </div>)}
+                {imagenes.map((img, i) => (
+                    <div className="scoreCard" key={img.id}>
+                        <img src={img.src} alt="imagen" className="fotos" />
+                        <Rate avisaCambio={ordenaImagenes} index={i} />
+                    </div>
+                ))}
             </div>
 
-            <div className = "BUTTON">
-                <button className="boton"> PROMEDIO </button>
+            <div className="BUTTON">
+                <button className="boton" onClick={calcularPromedio} >PROMEDIO</button>
+                {promedio}
             </div>
-            <Modal modal = {modal} setModal = {setModal}>
-
-            </Modal>
+            
+            <Modal modal={modal} setModal={setModal} />
         </>
-    )
+    );
 }
 
-export default Galeria
+export default Galeria;
