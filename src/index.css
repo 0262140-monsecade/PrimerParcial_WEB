@@ -8,6 +8,7 @@
   position: sticky;
   top: 0;
   z-index: 10;
+  font-family: fantasy;
 }
 
 .galeria {
@@ -108,7 +109,7 @@ body {
 }
 
 .boton{
-  width: 300px;
+  width: 200px;
   height: 75px;
   display: flex;
   justify-content: center;
@@ -118,6 +119,7 @@ body {
   color: #F5A2CF;
   font-size: xx-large;
   transition: 1s;
+  font-family: fantasy;
 
   border: 10px solid transparent;
   border-image: linear-gradient(45deg, #DE4F8B, #FBC4DB) 1;
@@ -153,8 +155,8 @@ body {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vh;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   background: rgba(0, 0, 0, 0.6);
   display: flex;
   justify-content: center;
